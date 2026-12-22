@@ -12,10 +12,6 @@
 .sidebar-content {
   padding-bottom: 4rem;
 }
-/* Keep option names like --dry-run on one line. */
-.sl-markdown-content td:first-child code {
-  white-space: nowrap;
-}
 /* Set the home page cards apart from the screenshot's caption. */
 .sl-markdown-content p + .card-grid {
   margin-top: 2.5rem;

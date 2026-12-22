@@ -1,6 +1,10 @@
 ---
 title: Commands
 description: Every tune-sort command, its options, defaults and an example.
+head:
+  # Keep option names like --dry-run on one line in this page's tables.
+  - tag: style
+    content: '.sl-markdown-content td:first-child code { white-space: nowrap; }'
 ---
 
 Run these from `~/code/tune-sort`.
