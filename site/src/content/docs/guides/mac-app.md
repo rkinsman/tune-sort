@@ -28,8 +28,9 @@ so don't delete your clone.
 The app runs `.venv/bin/tune-sort` inside the repo. It looks for the repo at
 `~/code/tune-sort`.
 
-If it isn't there, the app shows a setup screen. Enter the repo path and click
-**Try Again**. You can also change the path later in Settings (⌘,), on the
+If it can't find that file, the app shows a setup screen. That happens when the
+repo is somewhere else, or when you haven't run `uv sync` in it. Run `uv sync`,
+or enter the right repo path, then click **Try Again**. You can also change the path later in Settings (⌘,), on the
 **Helper** tab. Then click **Restart Helper**.
 
 ## Music permission

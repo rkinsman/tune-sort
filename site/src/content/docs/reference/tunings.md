@@ -8,10 +8,12 @@ You type a tuning when you [review](/guides/review/) a song or use
 
 ## Accepted forms
 
-Capitals don't matter.
+Capitals don't matter in names. In note lists, write a flat as a lowercase `b`
+(`Eb`, not `EB`).
 
 - **Names:** `Drop D`, `eb standard`, `Standard` (which means E Standard).
-- **Names with a string count:** `5-string B Standard`, `7-string B Standard`.
+- **Names with a string count:** `5-string B Standard` (bass),
+  `7-string B Standard` (guitar).
 - **Open tunings**, for 6-string guitar: `DADGAD`, `Open D`, `Open G`, `Open E`,
   `Open A` and `Open C`.
 - **Notes, from the lowest string up:** `D A D G` or `D A D G B E`.

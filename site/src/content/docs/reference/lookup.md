@@ -37,3 +37,6 @@ tries it again.
 
 There is one exception: if the sources that did answer already disagree, the song
 goes to the review queue.
+
+If a lookup fails during `--recheck`, the song was already queued and stays
+queued. A plain `sort` skips it, so pass `--recheck` again.

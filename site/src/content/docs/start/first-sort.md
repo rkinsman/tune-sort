@@ -40,7 +40,8 @@ Review 1 songs now? [y/N]:
 Press Return to answer No for now.
 
 The name in parentheses is the source that supplied the tuning. If a site can't be
-reached, the song shows as `lookup failed` and is tried again on the next sort.
+reached, the song shows as `lookup failed` and is tried again on the next sort (see
+[the exceptions](/reference/lookup/#when-a-site-cant-be-reached)).
 
 ## 3. Sort
 

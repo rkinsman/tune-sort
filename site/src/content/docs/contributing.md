@@ -28,9 +28,9 @@ swift test
 
 ## Shell
 
-This runs shellcheck on the scripts, then the bats tests. You need `shellcheck`
-installed. The tests include a release build of the app, which takes about a
-minute.
+These need a Mac with Xcode, because the tests include a real release build of
+the app, which takes about a minute. The command runs shellcheck on the scripts,
+then the bats tests. You need `shellcheck` installed.
 
 ```bash
 git submodule update --init

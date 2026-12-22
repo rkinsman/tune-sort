@@ -12,7 +12,9 @@ A song goes to the review queue for one of two reasons:
 - No source matched it exactly.
 - Two sources matched it exactly but disagree on the tuning.
 
-A queued song isn't added to any playlist until you answer it.
+A queued song isn't added to any playlist until it has a tuning: you answer it,
+you [`set`](/reference/commands/#set) it, or
+[`--recheck`](#look-queued-songs-up-again) finds one.
 
 ## Answer the queue
 
@@ -26,7 +28,7 @@ these:
 | Answer | What it does |
 |---|---|
 | A number | Picks that match |
-| A [tuning](/reference/tunings/), such as `Drop D` or `B E A D G` | Uses your tuning, even if matches are listed |
+| A [tuning](/reference/tunings/), such as `Drop D` or, for bass, `B E A D G` | Uses your tuning, even if matches are listed |
 | `s` | Skips the song. It stays in the queue. |
 | `q` | Quits |
 

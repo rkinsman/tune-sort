@@ -46,7 +46,8 @@ per tuning. It prints one line per song, then a summary.
 
 Sorting again is safe. It reuses the playlists and never adds a song twice.
 Songs waiting for review aren't looked up again unless you ask. A song whose
-lookup failed is tried again next time.
+lookup failed is tried again next time (see
+[the exceptions](/reference/lookup/#when-a-site-cant-be-reached)).
 
 If any songs need review, it asks whether to review them now. The default answer
 is No. If you answer at least one, it sorts the playlist again.
