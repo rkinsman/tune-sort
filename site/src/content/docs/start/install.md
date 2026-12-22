@@ -34,6 +34,9 @@ uv run tune-sort playlists
 This prints your playlist names, one per line. macOS may ask to let your
 terminal control Music. Allow it.
 
+If you said no, turn it back on in System Settings → Privacy & Security →
+Automation, then run the command again.
+
 The Mac app is built from the same repo, and building it needs Xcode. See the
 [Mac app guide](/guides/mac-app/).
 

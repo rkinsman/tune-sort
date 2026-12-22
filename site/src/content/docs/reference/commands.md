@@ -53,6 +53,15 @@ Songs waiting for review aren't looked up again unless you ask. A song whose
 lookup failed is tried again next time (see
 [the exceptions](/reference/lookup/#when-a-site-cant-be-reached)).
 
+A song may fail to be added to its playlist, for example when it isn't in your
+library. The rest are still sorted. The summary ends with a line for each one:
+
+```text
+Couldn't add <artist> – <title> to <playlist>: <error>
+```
+
+A dry run doesn't try to add songs, so it can't warn you about this.
+
 If any songs need review, it asks whether to review them now. The default answer
 is No. If you answer at least one, it sorts the playlist again.
 

@@ -60,6 +60,10 @@ Needs review: 1
 Review 1 songs now? [y/N]:
 ```
 
+If a song can't be added, for example because it isn't in your library, a
+`Couldn't add` line says so and the rest are still sorted. The preview can't warn
+you about this.
+
 ## 4. Answer reviews
 
 A song needs review when it can't be matched exactly, or when two sources match
