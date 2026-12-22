@@ -38,19 +38,27 @@ def cli_options() -> dict[str, set[str]]:
     return command_options(commands)
 
 
-def documented_options() -> dict[str, set[str]]:
-    """Long options in the table rows of each `## ` section of the command reference page."""
+def page_sections() -> dict[str, str]:
+    """The body of each `## ` section of the command reference page, by heading."""
     assert PAGE.is_file(), f"command reference page not found: {PAGE}"
-    sections: dict[str, set[str]] = {}
+    sections: dict[str, str] = {}
     # The text before the first heading documents no command.
     for section in re.split(r"^## ", PAGE.read_text(encoding="utf-8"), flags=re.MULTILINE)[1:]:
         heading, _, body = section.partition("\n")
         name = heading.strip()
         assert name not in sections, f"{PAGE.name} has two '## {name}' headings"
+        sections[name] = body
+    return sections
+
+
+def documented_options() -> dict[str, set[str]]:
+    """Long options in the table rows of each section."""
+    documented = {}
+    for name, body in page_sections().items():
         # Only the options table counts, so an example can't stand in for a missing row.
         rows = "\n".join(line for line in body.splitlines() if line.startswith("|"))
-        sections[name] = set(re.findall(r"`(--[a-z][a-z-]*)`", rows))
-    return sections
+        documented[name] = set(re.findall(r"`(--[a-z][a-z-]*)`", rows))
+    return documented
 
 
 def test_bass_and_guitar_take_the_same_options():
@@ -84,3 +92,14 @@ def test_documented_options_match_the_cli():
     assert documented == actual, (
         f"update {PAGE.name}: each command's section must name all of its options and no others"
     )
+
+
+def test_sections_mention_only_real_options():
+    actual = cli_options()
+    unknown = {}
+    for name, body in page_sections().items():
+        # A letter must follow the dashes, so table rules like |---| don't count.
+        mentioned = set(re.findall(r"--[a-z][a-z-]*", body))
+        if extra := mentioned - actual.get(name, set()) - {"--help"}:
+            unknown[name] = sorted(extra)
+    assert not unknown, f"{PAGE.name} mentions options these commands don't have: {unknown}"
