@@ -25,22 +25,21 @@ def command_options(commands: dict[str, Any]) -> dict[str, set[str]]:
     }
 
 
-def cli_tree() -> dict[str, Any]:
+def cli_root() -> Any:
     app = make_app(lambda: None, lambda instrument, names: [])  # type: ignore[arg-type,return-value]
-    root: Any = typer.main.get_command(app)
-    return dict(root.commands)
+    return typer.main.get_command(app)
 
 
 def cli_options() -> dict[str, set[str]]:
     """Long options per command, with the instrument groups' commands listed once."""
-    commands = cli_tree()
+    commands = dict(cli_root().commands)
     for instrument in INSTRUMENTS:
         commands.update(commands.pop(instrument).commands)
     return command_options(commands)
 
 
 def documented_options() -> dict[str, set[str]]:
-    """Long options per `## ` section of the command reference page."""
+    """Long options in the table rows of each `## ` section of the command reference page."""
     assert PAGE.is_file(), f"command reference page not found: {PAGE}"
     sections: dict[str, set[str]] = {}
     # The text before the first heading documents no command.
@@ -48,15 +47,29 @@ def documented_options() -> dict[str, set[str]]:
         heading, _, body = section.partition("\n")
         name = heading.strip()
         assert name not in sections, f"{PAGE.name} has two '## {name}' headings"
-        # A letter must follow the dashes, so table rules like |---| don't count.
-        sections[name] = set(re.findall(r"--[a-z][a-z-]*", body))
+        # Only the options table counts, so an example can't stand in for a missing row.
+        rows = "\n".join(line for line in body.splitlines() if line.startswith("|"))
+        sections[name] = set(re.findall(r"`(--[a-z][a-z-]*)`", rows))
     return sections
 
 
 def test_bass_and_guitar_take_the_same_options():
-    commands = cli_tree()
+    commands = cli_root().commands
     bass, guitar = (command_options(commands[i].commands) for i in ("bass", "guitar"))
     assert bass == guitar, "bass and guitar differ, so one section can't cover both"
+
+
+def test_root_and_instrument_groups_take_no_options():
+    root = cli_root()
+    groups: dict[str, Any] = {
+        "tune-sort": root,
+        **{name: root.commands[name] for name in INSTRUMENTS},
+    }
+    extra = {name: opts for name, opts in command_options(groups).items() if opts}
+    assert not extra, (
+        f"group-level options aren't covered by {PAGE.name}; document them and extend "
+        f"this test: {extra}"
+    )
 
 
 def test_every_command_is_documented():

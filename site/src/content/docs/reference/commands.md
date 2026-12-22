@@ -154,3 +154,5 @@ For example, to run it on a scratch cache:
 ```bash
 uv run tune-sort serve --cache /tmp/tunings.db
 ```
+
+The example waits for JSON requests on stdin. End the input (Ctrl-D) to stop it.
