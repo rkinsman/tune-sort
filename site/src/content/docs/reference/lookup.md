@@ -35,8 +35,9 @@ or set `$TUNE_SORT_CACHE`.
 The song shows as `lookup failed`. It isn't cached or queued, and the next `sort`
 tries it again.
 
-There are two exceptions. If the sources that did answer already disagree, the
-song goes to the review queue.
+There are two exceptions:
 
-And if a lookup fails during `--recheck`, the song was already queued and stays
-queued. A plain `sort` skips it, so pass `--recheck` again.
+- If the sources that did answer already disagree, the song goes to the review
+  queue.
+- If a lookup fails during `--recheck`, the song was already queued and stays
+  queued. A plain `sort` skips it, so pass `--recheck` again.
