@@ -35,6 +35,6 @@ This prints your playlist names, one per line. macOS may ask to let your
 terminal control Music. Allow it.
 
 The Mac app is built from the same repo, and building it needs Xcode. See the
-[README](https://github.com/rkinsman/tune-sort#mac-app).
+[Mac app guide](/guides/mac-app/).
 
 Next: [your first sort](/start/first-sort/).

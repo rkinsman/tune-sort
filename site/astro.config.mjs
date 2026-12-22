@@ -14,7 +14,9 @@ export default defineConfig({
       plugins: [starlightLinksValidator()],
       sidebar: [
         { label: 'Start here', items: ['start/install', 'start/first-sort'] },
-        { label: 'Reference', items: ['reference/commands'] },
+        { label: 'Guides', items: ['guides/mac-app', 'guides/review', 'guides/sources'] },
+        { label: 'Reference', items: ['reference/commands', 'reference/tunings', 'reference/lookup'] },
+        'contributing',
       ],
     }),
   ],
