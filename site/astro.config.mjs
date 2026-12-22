@@ -10,6 +10,10 @@ export default defineConfig({
       title: 'TuneSort',
       logo: { src: './src/assets/icon.svg' },
       customCss: ['./src/styles/theme.css'],
+      components: {
+        Header: './src/components/Header.astro',
+        MobileMenuFooter: './src/components/MobileMenuFooter.astro',
+      },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/rkinsman/tune-sort' }],
       plugins: [starlightLinksValidator()],
       sidebar: [
