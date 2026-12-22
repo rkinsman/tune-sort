@@ -65,3 +65,58 @@ h3,
 .sidebar-content {
   padding-bottom: 4rem;
 }
+
+/* Landing page (splash template, no sidebar). */
+:root:not([data-has-sidebar]) {
+  --sl-content-width: 72rem;
+}
+.review-visual .answers {
+  margin: 0;
+  padding: 0.5rem;
+}
+.review-visual .answers > div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 8px;
+}
+.review-visual .answers > div:first-child {
+  background: var(--sl-color-accent-low);
+}
+.review-visual dt {
+  flex: 0 0 5.5rem;
+}
+.review-visual dd {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+}
+.review-visual kbd {
+  display: inline-block;
+  min-width: 1.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--sl-color-gray-5);
+  border-bottom-width: 2px;
+  background: var(--sl-color-bg);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--sl-color-white);
+}
+
+.site-title {
+  color: var(--sl-color-white);
+}
+
+/* Primary buttons use the icon's gradient. */
+.sl-link-button.primary {
+  background: var(--ts-gradient);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 16px -6px rgb(255 16 71 / 0.6);
+}
+.sl-link-button.primary:hover {
+  color: #fff;
+  filter: brightness(1.06);
+}

@@ -15,33 +15,71 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
-import { Image } from 'astro:assets';
-import screenshot from '../../assets/screenshot.png';
+import FeatureGrid from '../../components/landing/FeatureGrid.astro';
+import FeatureRow from '../../components/landing/FeatureRow.astro';
+import MacWindow from '../../components/landing/MacWindow.astro';
+import CallToAction from '../../components/landing/CallToAction.astro';
 
-For macOS. Free and open source.
+<FeatureGrid
+  items={[
+    {
+      icon: 'sources',
+      title: 'Checks two sources',
+      body: 'Ultimate Guitar and Songsterr. When both match a song exactly but disagree on the tuning, it goes to you.',
+    },
+    {
+      icon: 'repeat',
+      title: 'Safe to run again',
+      body: 'Running it again reuses the playlists and never adds a song twice.',
+    },
+    {
+      icon: 'preview',
+      title: 'Preview first',
+      body: '<code>--dry-run</code> changes nothing in Music.',
+    },
+    {
+      icon: 'instruments',
+      title: 'Bass and guitar',
+      body: 'Each gets its own playlists and its own answers.',
+    },
+  ]}
+/>
 
-```text
-$ uv run tune-sort bass sort "My Playlist" --dry-run
+<FeatureRow title="You decide the close calls" icon="review">
+  A song waits for you when no source matched it exactly, or when two sources matched it but disagree on the tuning. Pick a match, type your own tuning, or skip it for now. [How review works](/guides/review/)
+
+  <div slot="visual" class="review-visual">
+    <MacWindow title="Review">
+      <dl class="answers">
+        <div><dt><kbd>1</kbd></dt><dd>Picks that match</dd></div>
+        <div><dt><kbd>Drop D</kbd></dt><dd>Uses your tuning, even if matches are listed</dd></div>
+        <div><dt><kbd>s</kbd></dt><dd>Skips the song. It stays in the queue.</dd></div>
+        <div><dt><kbd>q</kbd></dt><dd>Quits</dd></div>
+      </dl>
+    </MacWindow>
+  </div>
+</FeatureRow>
+
+<FeatureRow title="Your sources, your order" icon="config" reverse>
+  Choose which sources are asked, and which one gets the credit when they agree. One small config file per instrument. [Set up sources](/guides/sources/)
+
+  <div slot="visual">
+    <MacWindow title="config.toml" variant="terminal">{`[bass]
+order = ["songsterr", "ug-bass", "ug-pro"]
+
+[guitar]
+order = ["ug-pro", "ug-tab", "songsterr"]`}</MacWindow>
+  </div>
+</FeatureRow>
+
+<FeatureRow title="Or use the command line" icon="terminal">
+  Everything the Mac app does, the `tune-sort` command does too. Preview a sort with `--dry-run`, then run it for real. [See the commands](/reference/commands/)
+
+  <div slot="visual">
+    <MacWindow title="Terminal" variant="terminal">{`$ uv run tune-sort bass sort "My Playlist" --dry-run
 Example Band – First Song → Bass – Drop D (ug-pro)
-Example Band – Second Song → needs review
-```
+Example Band – Second Song → needs review`}</MacWindow>
+  </div>
+</FeatureRow>
 
-<Image src={screenshot} alt="TuneSort showing a playlist's songs with their tunings" />
-
-The Mac app. You build it yourself with Xcode: see [the Mac app guide](/guides/mac-app/).
-
-<CardGrid>
-  <Card title="Checks two sources">
-    Ultimate Guitar and Songsterr. When both match a song exactly but disagree on the tuning, it goes to you.
-  </Card>
-  <Card title="Safe to run again">
-    Running it again reuses the playlists and never adds a song twice.
-  </Card>
-  <Card title="Preview first">
-    `--dry-run` changes nothing in Music.
-  </Card>
-  <Card title="Bass and guitar">
-    Each gets its own playlists and its own answers.
-  </Card>
-</CardGrid>
+<CallToAction />

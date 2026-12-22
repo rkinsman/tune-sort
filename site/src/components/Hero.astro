@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import { LinkButton } from '@astrojs/starlight/components';
+import screenshot from '../assets/screenshot.png';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero || {};
+---
+
+<div class="ts-hero">
+  <div class="glow" aria-hidden="true"></div>
+  <img class="app-icon" src="/favicon.svg" alt="" width="112" height="112" />
+  <h1 id="_top" data-page-title set:html={title} />
+  {tagline && <p class="tagline" set:html={tagline} />}
+  {
+    actions.length > 0 && (
+      <div class="actions">
+        {actions.map(({ attrs: { class: className, ...attrs } = {}, icon, link: href, text, variant }) => (
+          <LinkButton {href} {variant} icon={icon?.name} class:list={[className]} {...attrs}>
+            {text}
+          </LinkButton>
+        ))}
+      </div>
+    )
+  }
+  <p class="platform">For macOS. Free and open source.</p>
+  <div class="shot">
+    <Image src={screenshot} alt="TuneSort showing a playlist's songs with their tunings" loading="eager" fetchpriority="high" />
+  </div>
+</div>
+
+<style>
+  .ts-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-block: clamp(2rem, 8vmin, 5rem) 1rem;
+    text-align: center;
+    isolation: isolate;
+  }
+  .glow {
+    position: absolute;
+    z-index: -1;
+    inset: -6rem 0 auto;
+    height: 46rem;
+    background:
+      radial-gradient(40% 45% at 50% 30%, var(--ts-glow), transparent 70%),
+      radial-gradient(25% 30% at 30% 60%, rgb(255 53 93 / 0.12), transparent 70%),
+      radial-gradient(25% 30% at 70% 60%, rgb(255 0 48 / 0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .app-icon {
+    filter: drop-shadow(0 14px 28px rgb(255 16 71 / 0.4));
+  }
+  h1 {
+    max-width: 16ch;
+    font-size: clamp(var(--sl-text-4xl), calc(1rem + 5vw), 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--sl-color-white);
+  }
+  .tagline {
+    max-width: 38ch;
+    font-size: clamp(var(--sl-text-lg), calc(0.5rem + 1.5vw), var(--sl-text-2xl));
+    line-height: 1.4;
+    color: var(--sl-color-gray-2);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 2rem;
+    margin-top: 0.5rem;
+  }
+  .platform {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .shot {
+    width: 100%;
+    max-width: 62rem;
+    margin-top: 2.5rem;
+  }
+  /* The screenshot is a whole window with transparent corners, so it needs no frame. */
+  .shot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.45)) drop-shadow(0 0 1px rgb(0 0 0 / 0.4));
+  }
+</style>

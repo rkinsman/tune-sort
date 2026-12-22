@@ -1,0 +1,83 @@
+---
+interface Props {
+  title?: string;
+  variant?: 'light' | 'terminal';
+}
+const { title, variant = 'light' } = Astro.props;
+---
+
+<figure class:list={['mac-window', variant]}>
+  <div class="bar" aria-hidden="true">
+    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+    {title && <span class="title">{title}</span>}
+  </div>
+  <div class="body"><slot /></div>
+</figure>
+
+<style>
+  .mac-window {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--sl-color-hairline-light);
+    background: var(--sl-color-bg);
+    box-shadow:
+      0 0 0 0.5px rgb(0 0 0 / 0.25),
+      0 24px 60px -12px rgb(0 0 0 / 0.45),
+      0 8px 20px -8px rgb(0 0 0 / 0.3);
+  }
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding-inline: 12px;
+    background: var(--sl-color-gray-6);
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.2);
+  }
+  .red { background: #ff5f57; }
+  .yellow { background: #febc2e; }
+  .green { background: #28c840; }
+  .title {
+    position: absolute;
+    inset-inline: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sl-color-gray-3);
+    pointer-events: none;
+  }
+  .body :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* The terminal stays dark in both themes. */
+  .terminal {
+    background: #1c1c1e;
+    border-color: #3a3a3c;
+  }
+  .terminal .bar {
+    background: #2c2c2e;
+    border-bottom-color: #3a3a3c;
+  }
+  .terminal .title {
+    color: #98989d;
+  }
+  .terminal .body {
+    padding: 1rem 1.25rem 1.25rem;
+    color: #f2f2f7;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+  }
+</style>
