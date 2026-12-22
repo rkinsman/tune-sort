@@ -3,7 +3,7 @@ import Default from '@astrojs/starlight/components/MobileMenuFooter.astro';
 import { navLinks } from './nav';
 ---
 
-<nav class="ts-mobile-nav" aria-label="Main">
+<nav class="ts-mobile-nav" aria-label="Site links">
   {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
 </nav>
 <Default />

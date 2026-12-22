@@ -2,21 +2,19 @@
 import Search from '@astrojs/starlight/components/Search.astro';
 import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
-import { navLinks } from './nav';
+import { currentNavLabel, navLinks } from './nav';
 
-const path = Astro.url.pathname;
-const isCurrent = (href: string) =>
-  !href.startsWith('http') && !href.includes('#') && path.startsWith(href);
+const current = currentNavLabel(Astro.url.pathname);
 ---
 
 <div class="ts-header">
   <div class="ts-title"><SiteTitle /></div>
-  <nav class="ts-nav" aria-label="Main">
+  <nav class="ts-nav" aria-label="Site">
     {
       navLinks.map((link) => (
         <a
           href={link.href}
-          aria-current={isCurrent(link.href) ? 'page' : undefined}
+          aria-current={link.label === current ? 'page' : undefined}
           {...(link.external ? { rel: 'noopener' } : {})}
         >
           {link.label}

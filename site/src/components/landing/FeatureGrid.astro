@@ -7,7 +7,8 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<section id="features" class="feature-grid not-content">
+<section id="features" class="feature-grid not-content" aria-labelledby="features-heading">
+  <h2 id="features-heading" class="sr-only">Features</h2>
   {
     items.map((item) => (
       <div class="feature">
