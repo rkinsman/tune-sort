@@ -13,6 +13,7 @@ export default defineConfig({
       components: {
         Header: './src/components/Header.astro',
         Hero: './src/components/Hero.astro',
+        Footer: './src/components/Footer.astro',
         MobileMenuFooter: './src/components/MobileMenuFooter.astro',
       },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/rkinsman/tune-sort' }],

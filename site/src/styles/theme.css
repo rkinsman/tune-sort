@@ -120,3 +120,43 @@ h3,
   color: #fff;
   filter: brightness(1.06);
 }
+
+/* Docs sidebar: Finder-style source list. */
+.sidebar-content a {
+  border-radius: 7px;
+}
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  color: var(--sl-color-text-accent);
+  background-color: var(--sl-color-accent-low);
+}
+.sidebar-content .group-label .large {
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sl-color-gray-3);
+}
+.sidebar-content ul ul li {
+  border-inline-start: none;
+}
+.sidebar-content .top-level > li > a.large {
+  font-size: var(--sl-text-sm);
+}
+
+/* Tables with rounded outer corners. */
+.sl-markdown-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: var(--ts-radius);
+}
+.sl-markdown-content :is(th, td) {
+  border: none;
+  padding-inline: 0.875rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+.sl-markdown-content tr:last-child td {
+  border-bottom: none;
+}
