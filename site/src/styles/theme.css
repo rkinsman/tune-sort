@@ -1,18 +1,164 @@
+/* Brand: the app icon's red gradient. */
 :root {
+  --ts-red-1: #ff355d;
+  --ts-red-2: #ff1047;
+  --ts-red-3: #ff0030;
+  --ts-gradient: linear-gradient(
+    180deg,
+    var(--ts-red-1) 0%,
+    var(--ts-red-2) 50%,
+    var(--ts-red-3) 100%
+  );
+  /* Darker than the icon so white button text keeps 4.5:1 (4.87:1 at its lightest). */
+  --ts-gradient-button: linear-gradient(180deg, #e0103f 0%, #b8002a 100%);
+  --ts-radius: 14px;
+  --ts-radius-lg: 22px;
+  --ts-glow: rgb(255 16 71 / 0.28);
+
+  --sl-font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    "Segoe UI", sans-serif;
+  --ts-font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue",
+    "Segoe UI", sans-serif;
+
   --sl-color-accent-low: #4a0016;
-  --sl-color-accent: #e0003a;
+  --sl-color-accent: var(--ts-red-1);
   --sl-color-accent-high: #ffb3c2;
+  --sl-color-bg-nav: rgb(23 24 28 / 0.72);
 }
-:root[data-theme='light'] {
+:root[data-theme="light"] {
+  /* Darker than the icon red so links keep 4.5:1 contrast on white. */
   --sl-color-accent-low: #ffd9e0;
   --sl-color-accent: #c70035;
   --sl-color-accent-high: #5c001a;
+  --sl-color-bg-nav: rgb(255 255 255 / 0.72);
+  --ts-glow: rgb(255 16 71 / 0.16);
 }
+
+/* Translucent Mac-style top bar. */
+header.header {
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+h1,
+h2,
+h3,
+.hero h1,
+.sl-markdown-content :is(h1, h2, h3) {
+  font-family: var(--ts-font-display);
+  letter-spacing: -0.015em;
+}
+
+/* Rounder corners throughout, like macOS. */
+.expressive-code .frame,
+.expressive-code pre,
+.starlight-aside,
+.card,
+.sl-link-card {
+  border-radius: var(--ts-radius);
+}
+.expressive-code .frame pre {
+  border-radius: 0 0 var(--ts-radius) var(--ts-radius);
+}
+
 /* Room for the "kinsman.app" link that a separate Worker adds at the bottom left. */
 .sidebar-content {
   padding-bottom: 4rem;
 }
-/* Set the home page cards apart from the screenshot's caption. */
-.sl-markdown-content p + .card-grid {
-  margin-top: 2.5rem;
+
+/* Landing page (splash template, no sidebar). */
+:root:not([data-has-sidebar]) {
+  --sl-content-width: 72rem;
+}
+.review-visual .answers {
+  margin: 0;
+  padding: 0.5rem;
+}
+.review-visual .answers > div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 8px;
+}
+.review-visual .answers > div:first-child {
+  background: var(--sl-color-accent-low);
+}
+.review-visual dt {
+  flex: 0 0 5.5rem;
+}
+.review-visual dd {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+}
+.review-visual kbd {
+  display: inline-block;
+  min-width: 1.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--sl-color-gray-5);
+  border-bottom-width: 2px;
+  background: var(--sl-color-bg);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--sl-color-white);
+}
+
+.site-title {
+  color: var(--sl-color-white);
+}
+
+/* Primary buttons use the icon's gradient. */
+.sl-link-button.primary {
+  background: var(--ts-gradient-button);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 16px -6px rgb(255 16 71 / 0.6);
+}
+.sl-link-button.primary:hover {
+  color: #fff;
+  filter: brightness(1.06);
+}
+
+/* Docs sidebar: Finder-style source list. */
+.sidebar-content a {
+  border-radius: 7px;
+}
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  color: var(--sl-color-text-accent);
+  background-color: var(--sl-color-accent-low);
+}
+.sidebar-content .group-label .large {
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sl-color-gray-3);
+}
+.sidebar-content ul ul li {
+  border-inline-start: none;
+}
+.sidebar-content .top-level > li > a.large {
+  font-size: var(--sl-text-sm);
+}
+
+/* Tables with rounded outer corners. */
+.sl-markdown-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: var(--ts-radius);
+}
+.sl-markdown-content :is(th, td) {
+  border: none;
+  padding-inline: 0.875rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+.sl-markdown-content tr:last-child td {
+  border-bottom: none;
 }

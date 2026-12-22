@@ -1,0 +1,58 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { navLinks } from './nav';
+
+const isSplash = Astro.locals.starlightRoute.entry.data.template === 'splash';
+---
+
+{
+  isSplash ? (
+    <footer class="ts-footer">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" width="28" height="28" />
+        TuneSort
+      </a>
+      <nav aria-label="Footer">
+        {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+      <p>Free and open source. macOS only.</p>
+    </footer>
+  ) : (
+    <Default />
+  )
+}
+
+<style>
+  .ts-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  nav a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--sl-color-white);
+  }
+</style>

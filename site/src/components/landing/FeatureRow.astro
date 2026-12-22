@@ -1,0 +1,56 @@
+---
+import IconTile, { type IconName } from './IconTile.astro';
+
+interface Props {
+  title: string;
+  icon: IconName;
+  reverse?: boolean;
+}
+const { title, icon, reverse = false } = Astro.props;
+---
+
+<section class:list={['feature-row', 'not-content', { reverse }]}>
+  <div class="text">
+    <IconTile icon={icon} />
+    <h2>{title}</h2>
+    <div class="copy"><slot /></div>
+  </div>
+  <div class="visual"><slot name="visual" /></div>
+</section>
+
+<style>
+  .feature-row {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    margin-block: 5rem;
+  }
+  h2 {
+    margin-top: 1rem;
+    font-size: var(--sl-text-3xl);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--sl-color-white);
+  }
+  .copy {
+    margin-top: 0.75rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-lg);
+    line-height: 1.6;
+  }
+  .copy :global(a) {
+    color: var(--sl-color-text-accent);
+  }
+  .visual {
+    min-width: 0;
+  }
+  @media (min-width: 50rem) {
+    .feature-row {
+      grid-template-columns: 5fr 6fr;
+      gap: 4rem;
+    }
+    .reverse .text {
+      order: 2;
+    }
+  }
+</style>

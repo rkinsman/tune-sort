@@ -1,0 +1,51 @@
+---
+import IconTile, { type IconName } from './IconTile.astro';
+
+interface Props {
+  items: { icon: IconName; title: string; body: string }[];
+}
+const { items } = Astro.props;
+---
+
+<section id="features" class="feature-grid not-content" aria-labelledby="features-heading">
+  <h2 id="features-heading" class="sr-only">Features</h2>
+  {
+    items.map((item) => (
+      <div class="feature">
+        <IconTile icon={item.icon} />
+        <h3>{item.title}</h3>
+        <p set:html={item.body} />
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+    margin-block: 4rem;
+    scroll-margin-top: calc(var(--sl-nav-height) + 2rem);
+  }
+  .feature {
+    padding: 1.5rem;
+    border-radius: var(--ts-radius-lg);
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    border: 1px solid var(--sl-color-hairline);
+  }
+  h3 {
+    margin-top: 1rem;
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  p {
+    margin-top: 0.4rem;
+    color: var(--sl-color-gray-2);
+    line-height: 1.55;
+  }
+  p :global(code) {
+    font-size: 0.9em;
+  }
+</style>
