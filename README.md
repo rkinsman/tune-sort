@@ -130,3 +130,8 @@ uv run pytest
 uv run ruff check src tests
 uv run mypy src tests
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE). The recorded web pages in `tests/fixtures/` belong to their
+owners and aren't covered by it.

@@ -15,6 +15,9 @@ tune-sort sorts an Apple Music playlist into per-tuning playlists. The core is P
   - Bats is vendored as git submodules, so run `git submodule update --init` first.
   - It includes a release build of about a minute.
 - **App bundle:** `scripts/build-mac-app [--out X.app]` builds it.
+- **Website:** run `npm ci`, then `npm run dev`, `npm run check` or `npm run build` from `site/`.
+  - Merging doesn't deploy. `npm run deploy` does, by hand, and needs the user's go-ahead.
+  - It uses `wrangler`, not `cf`: `cf build` 1.3.0 recognizes Astro, then fails for lack of Cloudflare build output.
 
 ## Safety
 
@@ -30,4 +33,5 @@ tune-sort sorts an Apple Music playlist into per-tuning playlists. The core is P
 - **SwiftUI pitfalls already hit here:**
   - `List(selection:)` tags must be the non-optional selection type.
   - `onHover` never fires inside `Table` cells; rows track the pointer with `PointerTracker` instead.
+- **CLI flags and docs:** changing a flag means updating `site/src/content/docs/reference/commands.md`; `tests/test_docs_commands.py` checks it.
 - **Python tests:** `tests/` is a package, so import helpers as `from tests.conftest import ...`.
