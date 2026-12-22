@@ -12,7 +12,10 @@ export default defineConfig({
       customCss: ['./src/styles/theme.css'],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/rkinsman/tune-sort' }],
       plugins: [starlightLinksValidator()],
-      sidebar: [{ label: 'Start here', items: ['start/install', 'start/first-sort'] }],
+      sidebar: [
+        { label: 'Start here', items: ['start/install', 'start/first-sort'] },
+        { label: 'Reference', items: ['reference/commands'] },
+      ],
     }),
   ],
 });
