@@ -1,0 +1,45 @@
+---
+title: Stop retuning between songs.
+description: Sort an Apple Music playlist by the tuning each bass or guitar part is played in.
+template: splash
+hero:
+  tagline: Sort an Apple Music playlist by the tuning each bass or guitar part is played in.
+  actions:
+    - text: Get started
+      link: /start/install/
+      icon: right-arrow
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/rkinsman/tune-sort
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import screenshot from '../../assets/screenshot.png';
+
+For macOS. Free and open source.
+
+```text
+$ uv run tune-sort bass sort "My Playlist" --dry-run
+Example Band – First Song → Bass – Drop D (ug-pro)
+Example Band – Second Song → needs review
+```
+
+<Image src={screenshot} alt="TuneSort showing a playlist's songs with their tunings" />
+
+<CardGrid>
+  <Card title="Checks two sources">
+    Ultimate Guitar and Songsterr. When they disagree on a tuning, the song goes to you.
+  </Card>
+  <Card title="Safe to run again">
+    Running it again reuses the playlists and never adds a song twice.
+  </Card>
+  <Card title="Preview first">
+    `--dry-run` changes nothing in Music.
+  </Card>
+  <Card title="Bass and guitar">
+    Each gets its own playlists and its own answers.
+  </Card>
+</CardGrid>
