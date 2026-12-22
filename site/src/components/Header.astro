@@ -41,7 +41,7 @@ const isCurrent = (href: string) =>
     margin-inline: auto;
   }
   .ts-title {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     min-width: 0;
     overflow: clip;
     padding: 0.25rem;
@@ -80,7 +80,7 @@ const isCurrent = (href: string) =>
     flex: 0 0 auto;
     padding: 0.4rem 0.95rem;
     border-radius: 999px;
-    background: var(--ts-gradient);
+    background: var(--ts-gradient-button);
     color: #fff;
     font-size: var(--sl-text-sm);
     font-weight: 600;
@@ -90,6 +90,12 @@ const isCurrent = (href: string) =>
   }
   .ts-cta:hover {
     filter: brightness(1.06);
+  }
+  /* On small phones, show the icon alone rather than a cut-off title. */
+  @media (max-width: 26rem) {
+    .ts-title :global(.site-title span) {
+      display: none;
+    }
   }
   @media (min-width: 50rem) {
     .ts-nav,
